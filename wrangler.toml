@@ -1,0 +1,7 @@
+name = "idol-club"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-25"
+
+[[kv_namespaces]]
+binding = "FEEDBACK_KV"
+id = "01f7aa5ece9a4e64bcd830d62f73b5b1"
