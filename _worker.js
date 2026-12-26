@@ -337,11 +337,11 @@ async function handleGetFeedback(request, url, env, corsHeaders) {
   const listResult = await env.FEEDBACK_KV.list(listOpts);
   const keys = Array.isArray(listResult.keys) ? listResult.keys : [];
 
-  const entries = await Promise.all(
+  const fetched = await Promise.all(
     keys.map(async (k) => {
       const raw = await env.FEEDBACK_KV.get(k.name);
       if (raw === null) {
-        return { key: k.name, missing: true };
+        return null;
       }
       try {
         const parsed = JSON.parse(raw);
@@ -354,6 +354,7 @@ async function handleGetFeedback(request, url, env, corsHeaders) {
       }
     })
   );
+  const entries = fetched.filter(Boolean);
 
   const nextCursor = listResult.list_complete
     ? null
